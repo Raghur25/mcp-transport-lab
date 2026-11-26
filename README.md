@@ -2,7 +2,7 @@
 
 One MCP server, reached two ways — **stdio** and **Streamable HTTP** — by two kinds of client: a raw protocol client and an OpenAI-powered agent. The goal is to see exactly where the transport boundary sits, and what changes when you move it.
 
-The server is deliberately trivial (`convert_currency` with hardcoded rates) so that any failure you hit is a transport or protocol issue, not an API issue. A real, fallible tool lives in the companion repo, [`ddgs-mcp-server`](../ddgs-mcp-server).
+The server is deliberately trivial (`convert_currency` with hardcoded rates) so that any failure you hit is a transport or protocol issue, not an API issue. A real, fallible tool lives in the companion repo, `ddgs-mcp-server`.
 
 ## Layout
 
@@ -71,5 +71,5 @@ uv run python test_client.py
 ## Notes
 
 - `server.py` uses `MCPServer.run(transport=...)`, which accepts **one** transport per process (`stdio`, `sse`, or `streamable-http`). A single process cannot serve stdio and HTTP simultaneously; you choose at startup. That is why `server.py` reads `argv`.
-- `main.py:21` forces stdout to UTF-8 because the Windows console defaults to `cp1252`, which cannot encode characters that model output may contain (currency symbols, non-Latin script). Without it, `print()` raises `UnicodeEncodeError`.
+- `main.py` forces stdout to UTF-8 near the top because the Windows console defaults to `cp1252`, which cannot encode characters that model output may contain (currency symbols, non-Latin script). Without it, `print()` raises `UnicodeEncodeError`.
 - `.env` is gitignored; only `.env.example` is tracked.
