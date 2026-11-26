@@ -10,7 +10,7 @@ convert_currency_schema = {
             "from_currency" : {"type": "string", "enum": ["USD", "EUR","INR"]},
             "to_currency" : {"type" : "string" , "enum": ["USD","EUR","INR"]}
         },
-        "required" : ["amount", "rom_currency","to_currency"]
+        "required" : ["amount", "from_currency","to_currency"]
     }
 }
 
